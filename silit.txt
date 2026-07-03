@@ -515,11 +515,6 @@ tbody tr:last-child td{border-bottom:none}
                 <div class="info-item"><div class="info-label">Doc Root</div><div class="info-val" style="font-size:11px"><?php echo $dr; ?></div></div>
                 <div class="info-item"><div class="info-label">Disk Free</div><div class="info-val"><?php echo self::size(@disk_free_space('/')); ?> / <?php echo self::size(@disk_total_space('/')); ?></div></div>
             </div>
-            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px">
-                <?php $funcs = ['shell_exec','exec','passthru','system','popen','proc_open','php_uname','file_get_contents','file_put_contents','scandir','glob']; foreach($funcs as $fn): ?>
-                    <span class="badge <?php echo function_exists($fn) ? 'badge-ok' : 'badge-err'; ?>"><?php echo $fn; ?> <?php echo function_exists($fn) ? '✓' : '✗'; ?></span>
-                <?php endforeach; ?>
-            </div>
         </div>
     </div>
 </div>
